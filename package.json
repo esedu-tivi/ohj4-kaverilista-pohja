@@ -1,0 +1,13 @@
+{
+  "name": "ohj4-kaverilista",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "raportti": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.59.1",
+    "html-validate": "^9.0.0"
+  }
+}
