@@ -1,4 +1,4 @@
-// Kaverilista. Tee tehtävä vaiheittain README.md:n ohjeiden mukaan.
+// Kaverilista. Tee tehtävä vaiheittain OHJE.md:n ohjeiden mukaan.
 
 // Kaverien nimet ovat tässä taulukossa. Sivun lista tehdään aina tämän taulukon pohjalta.
 // Voit vaihtaa nimet, mutta taulukossa pitää olla aluksi vähintään kolme nimeä.
