@@ -4,12 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kaverilista</title>
+  <link rel="stylesheet" href="tyyli.css">
 </head>
 <body>
-  <h1>Kaverilista</h1>
-  <ul>
-    <li><a href="versio1/">Versio 1: kymmenen kaveria</a></li>
-    <li><a href="versio2/">Versio 2: muokattava kaverilista</a></li>
-  </ul>
+  <main>
+    <h1>Kaverilista</h1>
+
+    <div class="lisays">
+      <label for="nimi">Kaverin nimi</label>
+      <input id="nimi" type="text" autocomplete="off">
+      <button id="lisaa" type="button">Lisää</button>
+    </div>
+
+    <ul id="kaverit"></ul>
+
+    <button id="jarjesta" type="button">Järjestä aakkosjärjestykseen</button>
+
+    <!-- Lisätehtävä: kavereiden määrä -->
+    <p>Kavereita: <span id="maara"></span></p>
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>

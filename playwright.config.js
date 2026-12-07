@@ -1,6 +1,7 @@
 // Testien asetukset. Testit avaavat sivut selaimessa ja käyttävät niitä kuten käyttäjä.
 //
-//   npm test                                    testaa tämän kansion sivut
+//   npm test                                    testaa tämän kansion sivut (vaiheet 1–4)
+//   npm run lisatehtavat                        testaa lisätehtävät
 //   BASE_URL=https://tunnus.github.io/repo/ npm test   testaa julkaistun sivun
 import { defineConfig } from "@playwright/test";
 
@@ -17,6 +18,10 @@ export default defineConfig({
     // Suomenkielinen selain, jotta aakkosjärjestys (ä, ö) on suomen mukainen.
     locale: "fi-FI",
   },
+  projects: [
+    { name: "tehtava", testIgnore: /lisatehtavat/ },
+    { name: "lisatehtavat", testMatch: /lisatehtavat/ },
+  ],
   webServer: julkaistu ? undefined : {
     command: `node testit/palvelin.js ${portti}`,
     url: `http://localhost:${portti}/`,

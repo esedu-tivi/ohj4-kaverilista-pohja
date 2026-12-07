@@ -1,60 +1,91 @@
 # JavaScript: Kaverilista
 
-Tässä repositoriossa teet Kaverilista-projektin kaksi versiota. Repositoriossa on valmiina
-automaattiset testit. Ne tarkistavat, että sovellus toimii ja täyttää alla olevat vaatimukset.
-Testit ajetaan GitHubissa aina, kun pushaat muutoksia.
+Teet tässä projektissa kaverilistan, johon voi lisätä nimiä, josta voi poistaa nimiä ja jonka voi
+järjestää aakkosjärjestykseen. Kavereiden nimet tallennetaan taulukkoon (`Array`), ja sivun lista
+tehdään aina taulukon pohjalta.
+
+Sivun HTML on valmiina tiedostossa `index.html`. Sinä kirjoitat JavaScriptin tiedostoon `script.js`
+ja tyylit tiedostoon `tyyli.css`. Tehtävä etenee neljässä vaiheessa, ja automaattiset testit
+kertovat, milloin kukin vaihe toimii.
 
 ## Aloitus
 
 1. Paina GitHubissa **Use this template → Create a new repository**. Tee repositoriosta julkinen,
    jotta voit julkaista sen GitHub Pagesissa.
 2. Kloonaa repositorio koneellesi ja avaa se VS Codessa.
-3. Toteuta versiot kansioihin `versio1` ja `versio2`.
+3. Avaa `index.html` selaimessa (VS Codessa esimerkiksi Live Server -laajennuksella).
 
-## Vaatimukset
+## Vaiheet
 
-Ulkoasun saat tehdä vapaasti. Testit etsivät sivulta alla olevat elementit **id-tunnusten**
-perusteella, joten käytä täsmälleen näitä tunnuksia.
+Tee vaiheet järjestyksessä. Pushaa jokaisen vaiheen jälkeen ja katso, menevätkö sen testit läpi.
 
-### Tiedostot
+### Vaihe 1: nimet näkyvät listassa
 
-| Tiedosto | Sisältö |
-|---|---|
-| `index.html` | Etusivu, josta on linkki kumpaankin versioon (valmiina) |
-| `versio1/index.html` ja `versio1/script.js` | Versio 1 |
-| `versio2/index.html` ja `versio2/script.js` | Versio 2 |
+`script.js`:ssä on valmiina taulukko `kaverit`, jossa on kolme nimeä. Täydennä funktio
+`naytaKaverit()` niin, että se tekee jokaisesta taulukon nimestä `<li>`-elementin listaan
+`<ul id="kaverit">`.
 
-Kirjoita JavaScript aina `script.js`-tiedostoon, älä HTML-tiedoston `<script>`-elementin sisään.
-CSS-tiedostoja voit lisätä tarpeen mukaan.
+Vinkki: tyhjennä lista ensin (`lista.innerHTML = ""`) ja käy taulukko läpi silmukalla. Tee uusi
+elementti `document.createElement("li")`-kutsulla ja lisää se listaan `appendChild`-metodilla.
 
-### Versio 1: kymmenen kaveria
+**Tärkeää:** kutsu `naytaKaverit()`-funktiota aina, kun taulukko muuttuu. Älä muokkaa sivun listaa
+muuten. Kun lista piirretään aina taulukosta, ne pysyvät samoina.
 
-- Sivu kysyy `prompt()`-funktiolla kymmenen kaverin nimet.
-- Nimet tallennetaan taulukkoon (`Array`) `push()`-metodilla.
-- Nimet näytetään kysymisjärjestyksessä listassa `<ul id="kaverit">`, jokainen nimi omassa
-  `<li>`-elementissään.
+### Vaihe 2: lisääminen
 
-### Versio 2: muokattava kaverilista
+Kun painiketta **Lisää** (`#lisaa`) painetaan, kentän `#nimi` nimi lisätään taulukon loppuun
+`push()`-metodilla ja lista päivitetään.
 
-- Nimi kirjoitetaan kenttään `<input id="nimi">` ja lisätään painikkeella `<button id="lisaa">`.
-  Kenttä tyhjenee lisäyksen jälkeen.
-- Tyhjää nimeä tai pelkkiä välilyöntejä ei lisätä.
-- Nimet näkyvät listassa `<ul id="kaverit">`. Jokaisessa `<li>`-elementissä on nimi ja painike,
-  jonka teksti on **Poista**. Painike poistaa juuri sen nimen.
-- Painike `<button id="jarjesta">` lajittelee listan aakkosjärjestykseen niin, että isoilla ja
-  pienillä kirjaimilla ei ole väliä: `aino` tulee ennen `Berttaa`. Vinkki: `localeCompare()`.
-- Lista päivittyy heti jokaisen muutoksen jälkeen.
-- Nimet ovat taulukossa, ja sitä käsitellään taulukon metodeilla: lisäys `push()`, poisto
-  `splice()` tai `filter()` ja järjestäminen `sort()`.
+- Kenttä tyhjenee lisäyksen jälkeen.
+- Välilyönnit poistetaan nimen alusta ja lopusta (`trim()`).
+- Tyhjää nimeä ei lisätä.
+
+### Vaihe 3: poistaminen
+
+Jokaisen nimen rivillä on painike, jonka teksti on **Poista**. Painike poistaa juuri sen nimen
+taulukosta `splice()`- tai `filter()`-metodilla, ja lista päivitetään.
+
+Vinkki: tee painike samassa silmukassa kuin `<li>`-elementti. Silmukassa tiedät nimen paikan
+taulukossa.
+
+### Vaihe 4: järjestäminen
+
+Painike `#jarjesta` järjestää taulukon aakkosjärjestykseen `sort()`-metodilla, ja lista
+päivitetään. Isoilla ja pienillä kirjaimilla ei ole väliä: `aatu` tulee ennen `Berttaa`.
+Suomen aakkosten mukaisesti `Ä` ja `Ö` tulevat `Z`:n jälkeen.
+
+Vinkki: pelkkä `sort()` laittaa isot kirjaimet pienten edelle. Kokeile vertailufunktiota:
+`kaverit.sort((a, b) => a.localeCompare(b, "fi", { sensitivity: "base" }))`.
+
+### Lisätehtävät
+
+Lisätehtävät eivät ole pakollisia. Jos kaikki vaiheet toimivat, kokeile näitä:
+
+- **Kavereiden määrä:** elementti `#maara` näyttää taulukon nimien määrän.
+- **Sama nimi vain kerran:** nimeä, joka on jo listassa, ei lisätä, vaikka se olisi kirjoitettu
+  eri kokoisilla kirjaimilla. Kerro siitä käyttäjälle.
+- **Enter lisää nimen:** Enter-näppäin kentässä toimii kuten Lisää-painike.
+- **Lista säilyy:** tallenna taulukko `localStorage`en jokaisen muutoksen jälkeen ja lue se, kun
+  sivu ladataan. Vinkki: `JSON.stringify` ja `JSON.parse`.
 
 ## Testien tulokset GitHubissa
 
-Avaa repositoriosi **Actions**-välilehti. Vihreä merkki tarkoittaa, että kaikki testit menivät
-läpi, ja punainen, että jokin testi epäonnistui. Avaa ajo ja kohta **Aja testit**: siellä näkyy,
-mikä testi epäonnistui ja miksi. Epäonnistuneen ajon lopussa on myös ladattava **testiraportti**.
+Avaa repositoriosi **Actions**-välilehti. Vihreä merkki tarkoittaa, että vaiheiden 1–4 testit
+menivät läpi, ja punainen, että jokin testi epäonnistui. Avaa ajo ja kohta **Aja testit**: siellä
+näkyy, mikä testi epäonnistui ja miksi. Testien nimet alkavat vaiheen numerolla. Epäonnistuneen
+ajon lopussa on myös ladattava **testiraportti**.
 
-Testit epäonnistuvat aluksi, koska sovellusta ei ole vielä tehty. Se on tarkoitus: tee
-sovellusta, kunnes kaikki testit menevät läpi.
+Lisätehtävien tulokset näkyvät kohdassa **Lisätehtävät (vapaaehtoiset)**. Niiden epäonnistuminen
+ei tee ajosta punaista.
+
+Aluksi suurin osa testeistä epäonnistuu, koska sovellusta ei ole vielä tehty. Se on tarkoitus.
+
+## Kun jokin ei toimi
+
+- Avaa selaimen kehittäjätyökalut **F12**-näppäimellä ja katso **Console**-välilehti. Siellä
+  näkyvät JavaScriptin virheilmoitukset ja rivi, jolla virhe on.
+- Tulosta muuttujien arvoja: `console.log(kaverit)` näyttää taulukon sisällön konsolissa.
+- Lue epäonnistuneen testin viesti. Se kertoo, mitä testi odotti ja mitä sivulla oli.
 
 ## Testien ajaminen omalla koneella
 
@@ -66,8 +97,8 @@ npx playwright install chromium
 npm test
 ```
 
-Ensimmäiset kaksi komentoa tarvitaan vain kerran. `npm run raportti` avaa selaimeen raportin,
-jossa näkyy jokaisen testin vaiheet.
+Ensimmäiset kaksi komentoa tarvitaan vain kerran. `npm run lisatehtavat` ajaa lisätehtävien
+testit, ja `npm run raportti` avaa selaimeen raportin, jossa näkyvät jokaisen testin vaiheet.
 
 Kun sivu on julkaistu, voit testata myös julkaistun version:
 
@@ -83,5 +114,7 @@ muutaman minuutin kuluttua.
 
 ## Älä muuta näitä
 
-Kansio `testit`, tiedosto `playwright.config.js` ja kansio `.github` kuuluvat testeihin. Opettaja
-tarkistaa palautuksen omilla kopioillaan testeistä, joten niiden muuttaminen ei auta.
+- `index.html`:n id-tunnukset (`nimi`, `lisaa`, `kaverit`, `jarjesta`, `maara`) ja taulukon nimi
+  `kaverit`. Testit etsivät niitä. Muuten voit muokata HTML:ää vapaasti.
+- Kansio `testit`, tiedosto `playwright.config.js` ja kansio `.github`. Opettaja ajaa
+  tarkistuksessa testien alkuperäiset versiot, joten niiden muuttaminen ei auta.

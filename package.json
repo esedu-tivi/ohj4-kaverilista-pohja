@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "playwright test",
+    "test": "playwright test --project=tehtava",
+    "lisatehtavat": "playwright test --project=lisatehtavat",
     "raportti": "playwright show-report"
   },
   "devDependencies": {
